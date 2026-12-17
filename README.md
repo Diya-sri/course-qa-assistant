@@ -9,6 +9,8 @@ It comes with a Flask web app, a CLI, a labelled evaluation set, unit tests and 
 
 Everything runs for free: on a laptop CPU, or on a free Google Colab T4 for the neural models. No API key.
 
+**Live demo:** https://course-qa-assistant.onrender.com (free instance, so the first load after a quiet spell can take up to a minute).
+
 ```
 $ python -m courseqa ask "Why do we divide by sqrt(d_k) in attention?"
 Dividing by the square root of the key dimension d_k keeps the dot products from growing large,
@@ -79,6 +81,8 @@ With Ollama installed: `ollama pull llama3.2`, then add `--generator ollama` (or
 `render.yaml` deploys the web app to a free Render instance with the offline embedder and the
 extractive answerer, so it needs no model download and fits in 512 MB (it used about 150 MB in testing).
 Uploads are turned off on the public demo.
+
+The live demo for this repo is at https://course-qa-assistant.onrender.com. To deploy your own copy:
 
 1. Push this repo to GitHub.
 2. On [render.com](https://render.com), choose **New > Blueprint** and pick this repo.
