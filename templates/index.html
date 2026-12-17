@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Q&amp;A Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Course Q&amp;A Assistant</h1>
+  <p class="sub">Ask a question about your lecture PDFs. Every answer cites the page it came from.</p>
+
+  <form id="ask-form">
+    <input id="question" type="text" placeholder="e.g. Why do we divide by sqrt(d_k) in attention?" autocomplete="off" required>
+    <button type="submit">Ask</button>
+  </form>
+
+  <section id="answer" hidden>
+    <h2>Answer</h2>
+    <p id="answer-text"></p>
+    <h3>Sources</h3>
+    <ol id="sources"></ol>
+  </section>
+
+  <details class="docs">
+    <summary>Indexed documents</summary>
+    <ul id="documents"></ul>
+    {% if allow_upload %}
+    <form id="upload-form">
+      <label>Add lecture PDFs: <input id="files" type="file" accept="application/pdf" multiple></label>
+      <button type="submit">Upload and re-index</button>
+      <span id="upload-status"></span>
+    </form>
+    {% else %}
+    <p class="note">This demo answers questions about four sample lectures. Run it yourself to add your own PDFs.</p>
+    {% endif %}
+  </details>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadDocuments() {
+  const docs = await (await fetch('/api/documents')).json();
+  $('documents').innerHTML = docs.map(d =>
+    `<li><a href="/pdf/${encodeURIComponent(d.source)}" target="_blank">${escapeHtml(d.source)}</a> (${d.pages} pages)</li>`).join('');
+}
+
+$('ask-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const question = $('question').value.trim();
+  if (!question) return;
+  $('answer').hidden = false;
+  $('answer-text').textContent = 'Thinking...';
+  $('sources').innerHTML = '';
+  const res = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                       body: JSON.stringify({question})});
+  const data = await res.json();
+  if (!res.ok) { $('answer-text').textContent = data.error; return; }
+  const cited = new Set(data.citations.map(c => c.n));
+  // Turn [n] markers into links that jump to the cited source below.
+  $('answer-text').innerHTML = escapeHtml(data.answer).replace(/\[(\d+)\]/g, '<a class="cite" href="#src-$1">[$1]</a>');
+  $('sources').innerHTML = data.sources.map(s => `
+    <li id="src-${s.n}" class="${cited.has(s.n) ? 'cited' : ''}">
+      <a href="/pdf/${encodeURIComponent(s.source)}#page=${s.page}" target="_blank">${escapeHtml(s.source)}, page ${s.page}</a>
+      ${cited.has(s.n) ? '<span class="badge">cited</span>' : ''}
+      <p>${escapeHtml(s.text)}</p>
+    </li>`).join('');
+});
+
+if ($('upload-form')) $('upload-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const files = $('files').files;
+  if (!files.length) return;
+  const form = new FormData();
+  for (const f of files) form.append('files', f);
+  $('upload-status').textContent = 'Indexing...';
+  const res = await fetch('/api/upload', {method: 'POST', body: form});
+  const data = await res.json();
+  $('upload-status').textContent = res.ok ? `Added ${data.saved.join(', ')} (${data.chunks} chunks indexed)` : data.error;
+  loadDocuments();
+});
+
+loadDocuments();
+</script>
+</body>
+</html>

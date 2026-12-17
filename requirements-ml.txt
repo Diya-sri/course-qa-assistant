@@ -1,0 +1,6 @@
+# Neural models: MiniLM embeddings and the local open LLM generator.
+# Downloads model weights from Hugging Face on first use (~90 MB for MiniLM,
+# ~3 GB for Qwen2.5-1.5B-Instruct). Torch comes preinstalled on Colab.
+sentence-transformers>=3.0
+transformers>=4.45
+accelerate>=0.33

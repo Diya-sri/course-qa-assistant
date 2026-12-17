@@ -1,0 +1,56 @@
+{"id": "q01", "question": "What happens if the learning rate is set too high?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 4}], "keywords": ["overshoot", "diverge"]}
+{"id": "q02", "question": "Why is MSE sensitive to outliers?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 2}], "keywords": ["squar"]}
+{"id": "q03", "question": "What is the closed-form solution for linear regression?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 3}], "keywords": ["normal equation"]}
+{"id": "q04", "question": "Why can the normal equation be slow when there are many features?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 3}], "keywords": ["d^3", "invert"]}
+{"id": "q05", "question": "Which regularizer can set weights exactly to zero and so selects features?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 6}, {"source": "lecture01_linear_models.pdf", "page": 8}], "keywords": ["lasso", "L1"]}
+{"id": "q06", "question": "How many examples are typically in a mini-batch?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 5}], "keywords": ["32", "256"]}
+{"id": "q07", "question": "What is one full pass over the training data called?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 5}], "keywords": ["epoch"]}
+{"id": "q08", "question": "What loss function is used to train logistic regression?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 7}, {"source": "lecture01_linear_models.pdf", "page": 8}], "keywords": ["cross-entropy"]}
+{"id": "q09", "question": "What range of values does the sigmoid function output?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 7}, {"source": "lecture02_neural_networks.pdf", "page": 2}], "keywords": ["0 and 1", "0 to 1"]}
+{"id": "q10", "question": "Why should I standardize features before running gradient descent?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 4}], "keywords": ["faster", "converge"]}
+{"id": "q11", "question": "How is the regularization strength lambda chosen?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 6}], "keywords": ["validation"]}
+{"id": "q12", "question": "What is the dying ReLU problem?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 2}], "keywords": ["negative", "stops learning"]}
+{"id": "q13", "question": "Why do neural networks need nonlinear activation functions?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 2}, {"source": "lecture02_neural_networks.pdf", "page": 9}], "keywords": ["linear"]}
+{"id": "q14", "question": "What does the universal approximation theorem state?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 3}], "keywords": ["continuous function"]}
+{"id": "q15", "question": "Which activation goes in the output layer for multi-class classification?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 3}], "keywords": ["softmax"]}
+{"id": "q16", "question": "How does backpropagation compute the gradients?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 5}, {"source": "lecture02_neural_networks.pdf", "page": 9}], "keywords": ["chain rule"]}
+{"id": "q17", "question": "Which weight initialization works best with ReLU layers?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 6}], "keywords": ["He initialization"]}
+{"id": "q18", "question": "How do you deal with exploding gradients?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 6}, {"source": "lecture02_neural_networks.pdf", "page": 9}], "keywords": ["clipping"]}
+{"id": "q19", "question": "What are the default hyperparameters for Adam?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 7}], "keywords": ["0.001", "0.999"]}
+{"id": "q20", "question": "What does momentum do in an optimizer?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 7}], "keywords": ["average"]}
+{"id": "q21", "question": "Is dropout used at test time?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 8}], "keywords": ["turned off"]}
+{"id": "q22", "question": "Why does the forward pass store the intermediate activations?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 4}], "keywords": ["backpropagation"]}
+{"id": "q23", "question": "What is early stopping?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 8}], "keywords": ["validation loss"]}
+{"id": "q24", "question": "Why can't RNNs be parallelized across a sequence?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 2}], "keywords": ["previous"]}
+{"id": "q25", "question": "Into which three vectors is each token projected in attention?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 3}], "keywords": ["query"]}
+{"id": "q26", "question": "How does the cost of self-attention grow with sequence length?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 3}], "keywords": ["quadratic"]}
+{"id": "q27", "question": "How many heads did the original transformer use?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 4}], "keywords": ["8 heads"]}
+{"id": "q28", "question": "Why do transformers need positional encodings?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 5}], "keywords": ["order", "permutation"]}
+{"id": "q29", "question": "What is RoPE?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 5}], "keywords": ["rotary"]}
+{"id": "q30", "question": "How large is the feed-forward hidden layer in a transformer block?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 6}], "keywords": ["four times"]}
+{"id": "q31", "question": "How is layer normalization different from batch normalization?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 6}], "keywords": ["across the features", "across the batch"]}
+{"id": "q32", "question": "What does the causal mask do in a GPT model?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 7}], "keywords": ["earlier tokens"]}
+{"id": "q33", "question": "What percentage of tokens does BERT mask during pretraining?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 8}], "keywords": ["15 percent"]}
+{"id": "q34", "question": "What is LoRA?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 8}], "keywords": ["low-rank"]}
+{"id": "q35", "question": "What is retrieval-augmented generation?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 9}, {"source": "lecture03_transformers.pdf", "page": 1}], "keywords": ["retrieves", "retrieval"]}
+{"id": "q36", "question": "Which kind of transformer uses cross-attention?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 7}], "keywords": ["encoder-decoder"]}
+{"id": "q37", "question": "Why shouldn't you tune hyperparameters on the test set?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 2}, {"source": "lecture04_model_evaluation.pdf", "page": 8}], "keywords": ["optimistic"]}
+{"id": "q38", "question": "How should a time series dataset be split?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 2}], "keywords": ["by time", "future"]}
+{"id": "q39", "question": "What are the signs that a model is overfitting?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 3}], "keywords": ["validation error is high", "training error is low"]}
+{"id": "q40", "question": "What does stratified k-fold cross-validation do?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 4}], "keywords": ["class proportions"]}
+{"id": "q41", "question": "How is recall computed?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 5}], "keywords": ["TP / (TP + FN)"]}
+{"id": "q42", "question": "What is the F1 score?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 5}], "keywords": ["harmonic mean"]}
+{"id": "q43", "question": "What does an AUC of 0.5 mean?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 6}], "keywords": ["chance"]}
+{"id": "q44", "question": "Give an example of data leakage.", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 7}], "keywords": ["scaler", "duplicate", "refund"]}
+{"id": "q45", "question": "When is the precision-recall curve more useful than the ROC curve?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 6}], "keywords": ["imbalanced"]}
+{"id": "q46", "question": "What is the bias-variance tradeoff?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 3}], "keywords": ["complexity"]}
+{"id": "q47", "question": "My loss keeps blowing up during training. What setting should I check first?", "answerable": true, "refs": [{"source": "lecture01_linear_models.pdf", "page": 4}, {"source": "lecture02_neural_networks.pdf", "page": 6}], "keywords": ["learning rate", "clipping"]}
+{"id": "q48", "question": "How can a model look at every word in a sentence at once instead of one by one?", "answerable": true, "refs": [{"source": "lecture03_transformers.pdf", "page": 2}, {"source": "lecture03_transformers.pdf", "page": 3}], "keywords": ["attention", "every other token"]}
+{"id": "q49", "question": "Why is my test score too good after I normalized the whole dataset before splitting?", "answerable": true, "refs": [{"source": "lecture04_model_evaluation.pdf", "page": 7}], "keywords": ["leakage", "training set only"]}
+{"id": "q50", "question": "How do I stop my network from memorizing the training data?", "answerable": true, "refs": [{"source": "lecture02_neural_networks.pdf", "page": 8}, {"source": "lecture04_model_evaluation.pdf", "page": 3}, {"source": "lecture01_linear_models.pdf", "page": 6}, {"source": "lecture02_neural_networks.pdf", "page": 9}], "keywords": ["dropout", "regulariz", "early stopping"]}
+{"id": "u01", "question": "Who won the 2022 FIFA World Cup?", "answerable": false, "refs": [], "keywords": []}
+{"id": "u02", "question": "What is the capital of Australia?", "answerable": false, "refs": [], "keywords": []}
+{"id": "u03", "question": "How do convolutional layers use filters and pooling?", "answerable": false, "refs": [], "keywords": []}
+{"id": "u04", "question": "What is the time complexity of quicksort?", "answerable": false, "refs": [], "keywords": []}
+{"id": "u05", "question": "When is the midterm exam?", "answerable": false, "refs": [], "keywords": []}
+{"id": "u06", "question": "How do support vector machines maximize the margin?", "answerable": false, "refs": [], "keywords": []}

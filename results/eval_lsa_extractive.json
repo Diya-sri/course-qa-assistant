@@ -1,0 +1,721 @@
+{
+  "meta": {
+    "embedder": "lsa",
+    "k": 5,
+    "n_chunks": 34,
+    "n_pdfs": 4,
+    "n_answerable": 50,
+    "n_unanswerable": 6
+  },
+  "retrieval": [
+    {
+      "retriever": "bm25",
+      "n": 50,
+      "hit@1": 0.82,
+      "hit@3": 0.98,
+      "hit@5": 1.0,
+      "mrr": 0.902,
+      "misses": []
+    },
+    {
+      "retriever": "dense",
+      "n": 50,
+      "hit@1": 0.84,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.92,
+      "misses": []
+    },
+    {
+      "retriever": "hybrid",
+      "n": 50,
+      "hit@1": 0.84,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.913,
+      "misses": []
+    }
+  ],
+  "answers": {
+    "generator": "extractive",
+    "retriever": "hybrid",
+    "answerable_n": 50,
+    "unanswerable_n": 6,
+    "keyword_match": 0.84,
+    "citation_accuracy": 0.88,
+    "false_abstain": 0.04,
+    "abstain_unanswerable": 0.833,
+    "median_latency_s": 0.0008
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "question": "What happens if the learning rate is set too high?",
+      "answerable": true,
+      "answer": "Underfitting happens when a model is too simple to capture the pattern; both training and validation error are high. [1] Overfitting happens when a model memorizes noise in the training data; training error is low but validation error is high. [1]",
+      "abstained": false,
+      "keyword_match": false,
+      "cited_correct_page": false,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.3"
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "Why is MSE sensitive to outliers?",
+      "answerable": true,
+      "answer": "Squaring the error penalizes large mistakes much more than small ones, which makes MSE sensitive to outliers. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.2"
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "What is the closed-form solution for linear regression?",
+      "answerable": true,
+      "answer": "For linear regression there is a closed-form solution called the normal equation: w = (X^T X)^(-1) X^T y. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.3"
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "Why can the normal equation be slow when there are many features?",
+      "answerable": true,
+      "answer": "Inverting X^T X costs roughly O(d^3) time for d features, so it becomes slow when there are many features. [1] Linear regression minimizes MSE; the normal equation solves it exactly but scales poorly with many features. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.3",
+        "lecture01_linear_models.pdf p.8"
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Which regularizer can set weights exactly to zero and so selects features?",
+      "answerable": true,
+      "answer": "Ridge regression adds an L2 penalty, lambda times the sum of squared weights, which shrinks all weights toward zero but rarely makes them exactly zero. [1] Lasso regression adds an L1 penalty, lambda times the sum of absolute weights, which drives some weights exactly to zero and therefore performs feature selection. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.6"
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "How many examples are typically in a mini-batch?",
+      "answerable": true,
+      "answer": "Mini-batch gradient descent uses a small batch, for example 32 to 256 examples, which balances noise against speed and uses GPUs efficiently. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.5"
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "What is one full pass over the training data called?",
+      "answerable": true,
+      "answer": "One full pass over the training data is called an epoch. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.5"
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "What loss function is used to train logistic regression?",
+      "answerable": true,
+      "answer": "The final output is compared with the target using a loss function such as cross-entropy for classification or MSE for regression. [3] It passes the linear score w^T x + b through the sigmoid function, sigma(z) = 1 / (1 + e^(-z)), to produce a probability between 0 and 1. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.4",
+        "lecture01_linear_models.pdf p.7"
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "What range of values does the sigmoid function output?",
+      "answerable": true,
+      "answer": "The sigmoid activation squashes values to the range 0 to 1; tanh squashes values to the range -1 to 1 and is zero-centered. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.2"
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Why should I standardize features before running gradient descent?",
+      "answerable": true,
+      "answer": "Scaling the features to similar ranges (standardization) makes gradient descent converge faster. [1] Gradient descent is an iterative optimizer: it repeatedly moves the parameters a small step in the direction of the negative gradient of the loss. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.4"
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "How is the regularization strength lambda chosen?",
+      "answerable": true,
+      "answer": "The regularization strength lambda is a hyperparameter chosen with a validation set or cross-validation. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture01_linear_models.pdf p.6"
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "What is the dying ReLU problem?",
+      "answerable": true,
+      "answer": "A drawback of ReLU is the dying ReLU problem: a neuron whose input is always negative outputs zero and stops learning. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.2"
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "Why do neural networks need nonlinear activation functions?",
+      "answerable": true,
+      "answer": "A single neuron computes a weighted sum of its inputs and applies a nonlinear activation function. [2] Without nonlinear activations, stacking layers would still produce a linear model. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.2"
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "What does the universal approximation theorem state?",
+      "answerable": true,
+      "answer": "The universal approximation theorem says that an MLP with one hidden layer and enough units can approximate any continuous function on a bounded domain. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.3"
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "Which activation goes in the output layer for multi-class classification?",
+      "answerable": true,
+      "answer": "The output layer depends on the task: a linear output for regression, sigmoid for binary classification, and softmax for multi-class classification. [1] In the forward pass, each layer computes h = activation(W h_prev + b) using the output of the previous layer. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.3",
+        "lecture02_neural_networks.pdf p.4"
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "How does backpropagation compute the gradients?",
+      "answerable": true,
+      "answer": "Backpropagation applies the chain rule to compute all gradients efficiently. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.9"
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "Which weight initialization works best with ReLU layers?",
+      "answerable": true,
+      "answer": "Careful weight initialization helps: Xavier (Glorot) initialization suits tanh and sigmoid layers, and He initialization suits ReLU layers. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.6"
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "How do you deal with exploding gradients?",
+      "answerable": true,
+      "answer": "In deep networks the gradient is a product of many layer derivatives, so it can shrink toward zero (vanishing gradients) or grow very large (exploding gradients). [1] Gradient clipping limits the norm of the gradient and is a standard fix for exploding gradients, especially in recurrent networks. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.6"
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "What are the default hyperparameters for Adam?",
+      "answerable": true,
+      "answer": "Adam is a strong default optimizer; dropout, batch normalization and early stopping help generalization. [1]",
+      "abstained": false,
+      "keyword_match": false,
+      "cited_correct_page": false,
+      "citations": [
+        "lecture02_neural_networks.pdf p.9"
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "What does momentum do in an optimizer?",
+      "answerable": true,
+      "answer": "Momentum keeps a running average of past gradients and moves in that direction, which speeds up progress along consistent directions and damps oscillations. [1] Adam combines momentum with RMSProp-style scaling and adds bias correction for the early steps. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.7"
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "Is dropout used at test time?",
+      "answerable": true,
+      "answer": "At test time dropout is turned off and activations are scaled so their expected value matches training. [2] The test set is used only once, at the end, to estimate performance on unseen data; using it for tuning gives an optimistic estimate. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.8",
+        "lecture04_model_evaluation.pdf p.2"
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "Why does the forward pass store the intermediate activations?",
+      "answerable": true,
+      "answer": "All intermediate activations from the forward pass are stored because backpropagation needs them. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.4"
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "What is early stopping?",
+      "answerable": true,
+      "answer": "Adam is a strong default optimizer; dropout, batch normalization and early stopping help generalization. [1] Early stopping, which halts training when validation loss stops improving, is another simple regularizer. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture02_neural_networks.pdf p.9",
+        "lecture02_neural_networks.pdf p.8"
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "Why can't RNNs be parallelized across a sequence?",
+      "answerable": true,
+      "answer": "Because each step depends on the previous one, RNN computation cannot be parallelized across the sequence, which makes training slow on long sequences. [1] Recurrent neural networks (RNNs) process a sequence one token at a time, carrying information forward in a hidden state. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.2"
+      ]
+    },
+    {
+      "id": "q25",
+      "question": "Into which three vectors is each token projected in attention?",
+      "answerable": true,
+      "answer": "Each token is projected into three vectors: a query, a key and a value. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.3"
+      ]
+    },
+    {
+      "id": "q26",
+      "question": "How does the cost of self-attention grow with sequence length?",
+      "answerable": true,
+      "answer": "Self-attention has cost that grows quadratically with sequence length, because every token attends to every other token. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.3"
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "How many heads did the original transformer use?",
+      "answerable": true,
+      "answer": "The original transformer used 8 heads with a model dimension of 512. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.4"
+      ]
+    },
+    {
+      "id": "q28",
+      "question": "Why do transformers need positional encodings?",
+      "answerable": true,
+      "answer": "Positional encodings add information about each token's position to its embedding. [1] The original transformer used fixed sinusoidal positional encodings with sine and cosine functions of different frequencies. [1]",
+      "abstained": false,
+      "keyword_match": false,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.5"
+      ]
+    },
+    {
+      "id": "q29",
+      "question": "What is RoPE?",
+      "answerable": true,
+      "answer": "Many later models use learned positional embeddings or relative position methods such as rotary position embeddings (RoPE). [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.5"
+      ]
+    },
+    {
+      "id": "q30",
+      "question": "How large is the feed-forward hidden layer in a transformer block?",
+      "answerable": true,
+      "answer": "A transformer block contains a multi-head self-attention layer followed by a position-wise feed-forward network. [1] The feed-forward network applies the same two-layer MLP independently to every position, usually with a hidden size about four times the model dimension. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.6"
+      ]
+    },
+    {
+      "id": "q31",
+      "question": "How is layer normalization different from batch normalization?",
+      "answerable": true,
+      "answer": "Layer normalization normalizes across the features of each token, unlike batch normalization, which normalizes across the batch. [1] Each sub-layer is wrapped with a residual connection and layer normalization. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.6"
+      ]
+    },
+    {
+      "id": "q32",
+      "question": "What does the causal mask do in a GPT model?",
+      "answerable": true,
+      "answer": "Decoder-only models such as GPT generate text left to right and use a causal mask so that each token can only attend to earlier tokens. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.7"
+      ]
+    },
+    {
+      "id": "q33",
+      "question": "What percentage of tokens does BERT mask during pretraining?",
+      "answerable": true,
+      "answer": "BERT is pretrained with masked language modeling: about 15 percent of tokens are masked and the model predicts them. [1] Decoder-only models such as GPT generate text left to right and use a causal mask so that each token can only attend to earlier tokens. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.8",
+        "lecture03_transformers.pdf p.7"
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "What is LoRA?",
+      "answerable": true,
+      "answer": "Parameter-efficient fine-tuning methods such as LoRA train small low-rank update matrices instead of all the weights. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.8"
+      ]
+    },
+    {
+      "id": "q35",
+      "question": "What is retrieval-augmented generation?",
+      "answerable": true,
+      "answer": "Retrieval-augmented generation (RAG) first retrieves relevant passages from a document collection and then gives them to the model as context for the answer. [1] Topics: limits of RNNs, scaled dot-product attention, multi-head attention, positional encodings, the transformer block, encoder and decoder models, pretraining, and retrieval-augmented generation. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.9",
+        "lecture03_transformers.pdf p.1"
+      ]
+    },
+    {
+      "id": "q36",
+      "question": "Which kind of transformer uses cross-attention?",
+      "answerable": true,
+      "answer": "Encoder-decoder models such as T5 use cross-attention, where decoder queries attend to the encoder's outputs, and suit translation and summarization. [1] Topics: limits of RNNs, scaled dot-product attention, multi-head attention, positional encodings, the transformer block, encoder and decoder models, pretraining, and retrieval-augmented generation. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture03_transformers.pdf p.7",
+        "lecture03_transformers.pdf p.1"
+      ]
+    },
+    {
+      "id": "q37",
+      "question": "Why shouldn't you tune hyperparameters on the test set?",
+      "answerable": true,
+      "answer": "Keep the test set untouched until the end; tune on a validation set or with cross-validation. [2] The validation set is used to choose hyperparameters and compare models. [1]",
+      "abstained": false,
+      "keyword_match": false,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.8",
+        "lecture04_model_evaluation.pdf p.2"
+      ]
+    },
+    {
+      "id": "q38",
+      "question": "How should a time series dataset be split?",
+      "answerable": true,
+      "answer": "For time series, split by time so the model never trains on the future. [1] A typical split is 70 percent training, 15 percent validation and 15 percent test, but the right split depends on the dataset size. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.2"
+      ]
+    },
+    {
+      "id": "q39",
+      "question": "What are the signs that a model is overfitting?",
+      "answerable": true,
+      "answer": "Overfitting happens when a model memorizes noise in the training data; training error is low but validation error is high. [1] Topics: train, validation and test splits, overfitting and the bias-variance tradeoff, cross-validation, classification metrics, ROC curves and data leakage. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.3",
+        "lecture04_model_evaluation.pdf p.1"
+      ]
+    },
+    {
+      "id": "q40",
+      "question": "What does stratified k-fold cross-validation do?",
+      "answerable": true,
+      "answer": "Stratified k-fold keeps the class proportions the same in every fold, which matters for imbalanced data. [1] In k-fold cross-validation the data is split into k folds; the model is trained k times, each time holding out a different fold for validation. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.4"
+      ]
+    },
+    {
+      "id": "q41",
+      "question": "How is recall computed?",
+      "answerable": true,
+      "answer": "Recall is TP / (TP + FN): of the truly positive examples, the fraction the model found. [1] The F1 score is the harmonic mean of precision and recall, 2PR / (P + R). [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.5"
+      ]
+    },
+    {
+      "id": "q42",
+      "question": "What is the F1 score?",
+      "answerable": true,
+      "answer": "The F1 score is the harmonic mean of precision and recall, 2PR / (P + R). [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.5"
+      ]
+    },
+    {
+      "id": "q43",
+      "question": "What does an AUC of 0.5 mean?",
+      "answerable": true,
+      "answer": "The area under the ROC curve (AUC) is the probability that a random positive example scores higher than a random negative one; 0.5 is chance and 1.0 is perfect. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.6"
+      ]
+    },
+    {
+      "id": "q44",
+      "question": "Give an example of data leakage.",
+      "answerable": true,
+      "answer": "A common example is fitting a scaler or imputer on the full dataset before splitting; preprocessing must be fit on the training set only. [1] Data leakage happens when information that would not be available at prediction time gets into training, which inflates evaluation scores. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.7"
+      ]
+    },
+    {
+      "id": "q45",
+      "question": "When is the precision-recall curve more useful than the ROC curve?",
+      "answerable": true,
+      "answer": "For highly imbalanced problems the precision-recall curve is often more informative than the ROC curve. [1] The ROC curve plots the true positive rate against the false positive rate across all thresholds. [1]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.6"
+      ]
+    },
+    {
+      "id": "q46",
+      "question": "What is the bias-variance tradeoff?",
+      "answerable": true,
+      "answer": "Topics: train, validation and test splits, overfitting and the bias-variance tradeoff, cross-validation, classification metrics, ROC curves and data leakage. [1]",
+      "abstained": false,
+      "keyword_match": false,
+      "cited_correct_page": false,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.1"
+      ]
+    },
+    {
+      "id": "q47",
+      "question": "My loss keeps blowing up during training. What setting should I check first?",
+      "answerable": true,
+      "answer": "I couldn't find this in the course materials.",
+      "abstained": true,
+      "keyword_match": false,
+      "cited_correct_page": false,
+      "citations": []
+    },
+    {
+      "id": "q48",
+      "question": "How can a model look at every word in a sentence at once instead of one by one?",
+      "answerable": true,
+      "answer": "I couldn't find this in the course materials.",
+      "abstained": true,
+      "keyword_match": false,
+      "cited_correct_page": false,
+      "citations": []
+    },
+    {
+      "id": "q49",
+      "question": "Why is my test score too good after I normalized the whole dataset before splitting?",
+      "answerable": true,
+      "answer": "A common example is fitting a scaler or imputer on the full dataset before splitting; preprocessing must be fit on the training set only. [1] A typical split is 70 percent training, 15 percent validation and 15 percent test, but the right split depends on the dataset size. [2]",
+      "abstained": false,
+      "keyword_match": true,
+      "cited_correct_page": true,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.7",
+        "lecture04_model_evaluation.pdf p.2"
+      ]
+    },
+    {
+      "id": "q50",
+      "question": "How do I stop my network from memorizing the training data?",
+      "answerable": true,
+      "answer": "A transformer block contains a multi-head self-attention layer followed by a position-wise feed-forward network. [2] The feed-forward network applies the same two-layer MLP independently to every position, usually with a hidden size about four times the model dimension. [2]",
+      "abstained": false,
+      "keyword_match": false,
+      "cited_correct_page": false,
+      "citations": [
+        "lecture03_transformers.pdf p.6"
+      ]
+    },
+    {
+      "id": "u01",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "answerable": false,
+      "answer": "I couldn't find this in the course materials.",
+      "abstained": true,
+      "keyword_match": null,
+      "cited_correct_page": null,
+      "citations": []
+    },
+    {
+      "id": "u02",
+      "question": "What is the capital of Australia?",
+      "answerable": false,
+      "answer": "I couldn't find this in the course materials.",
+      "abstained": true,
+      "keyword_match": null,
+      "cited_correct_page": null,
+      "citations": []
+    },
+    {
+      "id": "u03",
+      "question": "How do convolutional layers use filters and pooling?",
+      "answerable": false,
+      "answer": "I couldn't find this in the course materials.",
+      "abstained": true,
+      "keyword_match": null,
+      "cited_correct_page": null,
+      "citations": []
+    },
+    {
+      "id": "u04",
+      "question": "What is the time complexity of quicksort?",
+      "answerable": false,
+      "answer": "Increasing model complexity usually lowers bias and raises variance, so the best model balances the two. [1]",
+      "abstained": false,
+      "keyword_match": null,
+      "cited_correct_page": null,
+      "citations": [
+        "lecture04_model_evaluation.pdf p.3"
+      ]
+    },
+    {
+      "id": "u05",
+      "question": "When is the midterm exam?",
+      "answerable": false,
+      "answer": "I couldn't find this in the course materials.",
+      "abstained": true,
+      "keyword_match": null,
+      "cited_correct_page": null,
+      "citations": []
+    },
+    {
+      "id": "u06",
+      "question": "How do support vector machines maximize the margin?",
+      "answerable": false,
+      "answer": "I couldn't find this in the course materials.",
+      "abstained": true,
+      "keyword_match": null,
+      "cited_correct_page": null,
+      "citations": []
+    }
+  ]
+}

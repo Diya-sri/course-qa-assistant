@@ -1,0 +1,20 @@
+# Render Blueprint: free live demo of the web app.
+# Runs on a free CPU instance with the offline embedder and the extractive
+# answerer, so there is no model download and it fits in 512 MB of memory.
+services:
+  - type: web
+    name: course-qa-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn "app:create_app()" --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /api/documents
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: COURSEQA_EMBEDDER
+        value: lsa
+      - key: COURSEQA_GENERATOR
+        value: extractive
+      - key: COURSEQA_ALLOW_UPLOAD
+        value: "0"

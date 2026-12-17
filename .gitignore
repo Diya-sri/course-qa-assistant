@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+index/
+# Your own course PDFs: keep them out of a public repo.
+data/uploads/
+data/my_lectures/
+.ipynb_checkpoints/
