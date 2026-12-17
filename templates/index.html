@@ -23,15 +23,21 @@
     <ol id="sources"></ol>
   </section>
 
-  <details class="docs">
-    <summary>Indexed documents</summary>
+  <details class="docs"{% if allow_upload and per_visitor %} open{% endif %}>
+    <summary>{% if allow_upload %}Indexed documents and uploads{% else %}Indexed documents{% endif %}</summary>
     <ul id="documents"></ul>
     {% if allow_upload %}
     <form id="upload-form">
-      <label>Add lecture PDFs: <input id="files" type="file" accept="application/pdf" multiple></label>
+      <label>Add lecture PDFs: <input id="files" type="file" accept="application/pdf,.pdf" multiple></label>
       <button type="submit">Upload and re-index</button>
+      {% if per_visitor %}<button type="button" id="clear-uploads" class="secondary">Remove my uploads</button>{% endif %}
       <span id="upload-status"></span>
     </form>
+    {% if per_visitor %}
+    <p class="note">Try it with your own lecture PDF: up to {{ max_files }} PDFs, {{ max_mb }} MB per upload and
+      {{ max_pages }} pages each, text-based PDFs only. Your uploads are only visible in your browser and are deleted
+      after about {{ ttl_hours|round|int }} hours or when the server restarts. The sample lectures always stay.</p>
+    {% endif %}
     {% else %}
     <p class="note">This demo answers questions about four sample lectures. Run it yourself to add your own PDFs.</p>
     {% endif %}
@@ -48,7 +54,7 @@ function escapeHtml(s) {
 async function loadDocuments() {
   const docs = await (await fetch('/api/documents')).json();
   $('documents').innerHTML = docs.map(d =>
-    `<li><a href="/pdf/${encodeURIComponent(d.source)}" target="_blank">${escapeHtml(d.source)}</a> (${d.pages} pages)</li>`).join('');
+    `<li><a href="/pdf/${encodeURIComponent(d.source)}" target="_blank">${escapeHtml(d.source)}</a> (${d.pages} pages)${d.uploaded ? ' <span class="badge">your upload</span>' : ''}</li>`).join('');
 }
 
 $('ask-form').addEventListener('submit', async (e) => {
@@ -81,8 +87,22 @@ if ($('upload-form')) $('upload-form').addEventListener('submit', async (e) => {
   for (const f of files) form.append('files', f);
   $('upload-status').textContent = 'Indexing...';
   const res = await fetch('/api/upload', {method: 'POST', body: form});
-  const data = await res.json();
-  $('upload-status').textContent = res.ok ? `Added ${data.saved.join(', ')} (${data.chunks} chunks indexed)` : data.error;
+  let data;
+  try { data = await res.json(); } catch { data = {error: 'Upload failed (status ' + res.status + ').'}; }
+  if (res.ok) {
+    let msg = `Added ${data.saved.join(', ')}. Ask a question about it above.`;
+    if (data.skipped && data.skipped.length) msg += ' Skipped: ' + data.skipped.map(s => `${s.name} (${s.reason})`).join(', ');
+    $('upload-status').textContent = msg;
+  } else {
+    $('upload-status').textContent = data.error;
+  }
+  $('files').value = '';
+  loadDocuments();
+});
+
+if ($('clear-uploads')) $('clear-uploads').addEventListener('click', async () => {
+  await fetch('/api/uploads/clear', {method: 'POST'});
+  $('upload-status').textContent = 'Your uploads were removed.';
   loadDocuments();
 });
 

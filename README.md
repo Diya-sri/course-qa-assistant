@@ -56,7 +56,7 @@ A longer, step-by-step explanation is in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest -q                                   # 27 tests
+python -m pytest -q                                   # 32 tests
 
 python -m courseqa ingest data/sample_lectures --index index --embedder lsa
 python -m courseqa ask "What does stratified k-fold do?" --index index --show-sources
@@ -80,7 +80,10 @@ With Ollama installed: `ollama pull llama3.2`, then add `--generator ollama` (or
 
 `render.yaml` deploys the web app to a free Render instance with the offline embedder and the
 extractive answerer, so it needs no model download and fits in 512 MB (it used about 150 MB in testing).
-Uploads are turned off on the public demo.
+Visitors to the public demo can upload their own lecture PDFs (PDFs only, 10 MB per upload, 100 pages and
+3 files per visitor). Each browser only sees its own uploads, they are deleted after 2 hours or when the
+instance restarts, and the sample lectures are always there. This is `COURSEQA_UPLOAD_SCOPE=visitor`;
+on your own machine the default `shared` mode simply adds uploads to one index.
 
 The live demo for this repo is at https://course-qa-assistant.onrender.com. To deploy your own copy:
 
@@ -153,7 +156,7 @@ app.py              Flask app: ask, see cited sources, open the cited PDF page, 
 render.yaml         free live deployment on Render
 templates/, static/ web page
 eval/               questions.jsonl and run_eval.py
-tests/              pytest suite (27 tests)
+tests/              pytest suite (32 tests)
 notebooks/          Colab notebook for the GPU run
 data/sample_lectures/  four sample lecture PDFs (original content, see scripts/make_sample_lectures.py)
 ```

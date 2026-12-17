@@ -16,5 +16,13 @@ services:
         value: lsa
       - key: COURSEQA_GENERATOR
         value: extractive
+      # Visitors can try their own PDFs. Each browser only sees its own uploads,
+      # which are deleted after 2 hours or on restart; the sample lectures always stay.
       - key: COURSEQA_ALLOW_UPLOAD
-        value: "0"
+        value: "1"
+      - key: COURSEQA_UPLOAD_SCOPE
+        value: visitor
+      - key: COURSEQA_MAX_UPLOAD_MB
+        value: "10"
+      - key: COURSEQA_MAX_PDF_PAGES
+        value: "100"

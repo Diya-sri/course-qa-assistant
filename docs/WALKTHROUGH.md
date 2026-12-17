@@ -79,6 +79,10 @@ that wasn't one of the retrieved chunks (a made-up citation). The web app links 
 - `pipeline.py`: `build_index(folder, embedder)` runs steps 1 to 3; `CourseQA.ask(question)` runs search and generation.
 - `__main__.py`: the CLI (`python -m courseqa ingest ...`, `python -m courseqa ask ...`).
 - `app.py`: Flask app with `/api/ask`, `/api/upload` (re-indexes after an upload; checks the file really starts with `%PDF-`), `/api/documents`, and `/pdf/<name>` (uses `secure_filename` so `../app.py` can't be requested).
+  On the public demo (`COURSEQA_UPLOAD_SCOPE=visitor`) each browser gets a random id in a signed session cookie,
+  its uploads go to their own folder, and its index is the sample lectures plus its own files. Uploads are capped
+  by size, page count and file count, password-protected or scanned PDFs are rejected, old visitor folders are
+  deleted after 2 hours, and only the 5 most recent visitor indexes stay in memory so the app fits in 512 MB.
 - `eval/run_eval.py`: retrieval hit@k and MRR for all three retrievers, then answer metrics for one generator.
 - `tests/`: 27 pytest tests. A fake embedder tests the FAISS path and a fake LLM tests the pipeline, so CI never downloads a model.
 
